@@ -6,7 +6,7 @@
 #' and objects of class "network".
 #' 
 #' If \code{x} is a data frame, the method used is a wrapper around
-#' \code{\link[igraph]{graph.data.frame}} in package \pkg{igraph}. The
+#' \code{\link[igraph]{graph_from_data_frame}} in package \pkg{igraph}. The
 #' \code{vnames} argument was added so that the user can specify which vertex
 #' attribute from the data frame supplied through \code{vertices} argument is
 #' used for vertex names (the \code{name} attribute in \code{igraph} objects) in
@@ -33,7 +33,7 @@
 #'
 #' @return Object of class "igraph".
 #'
-#' @seealso \code{\link[igraph]{graph.data.frame}}
+#' @seealso \code{\link[igraph]{graph_from_data_frame}}
 #'
 #' @export
 #'

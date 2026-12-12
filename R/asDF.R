@@ -85,7 +85,7 @@ asDF.network <- function(object, ...)
 #' a vertex attribute "name". It is added to the vertex data frame as a normal
 #' vertex attribute and is not used on the edge list data frame.
 #' 
-#' The edge list is created using \code{\link[igraph]{get.edgelist}} function
+#' The edge list is created using \code{\link[igraph]{as_edgelist}} function
 #' with argument \code{names} set to \code{FALSE} so that integer vertex ids
 #' are used.
 asDF.igraph <- function(object, ...)

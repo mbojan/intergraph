@@ -96,7 +96,7 @@ class(g)
 
 Check if edgelists of the objects are identical
 ```{r}
-el.g <- get.edgelist(g)
+el.g <- as_edgelist(g)
 el.n <- as.matrix(exNetwork, "edgelist")
 identical( as.numeric(el.g), as.numeric(el.n))
 ```
@@ -116,7 +116,7 @@ correctly.
 
 Check if edgelists of the objects are identical
 ```{r}
-el.g2 <- get.edgelist(exIgraph)
+el.g2 <- as_edgelist(exIgraph)
 el.n2 <- as.matrix(net, "edgelist")
 identical( as.numeric(el.g2), as.numeric(el.n2))
 ```
@@ -275,7 +275,7 @@ Networks are shown below using the following code:
 layout(matrix(1:4, 2, 2, byrow=TRUE))
 op <- par(mar=c(1,1,2,1))
 # compute layout
-coords <- layout.fruchterman.reingold(exIgraph)
+coords <- layout_with_fr(exIgraph)
 plot(exIgraph, main="exIgraph", layout=coords)
 plot(exIgraph2, main="exIgraph2", layout=coords)
 plot(exNetwork, main="exNetwork", displaylabels=TRUE, coord=coords)

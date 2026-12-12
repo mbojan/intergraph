@@ -22,5 +22,7 @@ export(asNetwork)
 export(attrmap)
 export(dumpAttr)
 export(netcompare)
-importFrom(network,add.edges.network)
-importFrom(network,as.matrix.network)
+importFrom(network,
+  add.edges.network,
+  as.matrix.network
+)

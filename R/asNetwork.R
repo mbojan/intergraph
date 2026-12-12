@@ -6,8 +6,9 @@
 #' objects of class "network" from other R objects.
 #' 
 #' The method for data frames is inspired by the similar function in package
-#' \pkg{igraph}: \code{\link[igraph]{graph.data.frame}}.  It assumes that first
-#' two columns of \code{x} constitute an edgelist.  The remaining columns are
+#' \pkg{igraph}: \code{\link[igraph]{graph_from_data_frame}}.  It assumes
+#' that first two columns of \code{x} constitute an edgelist.  The remaining
+#' columns are
 #' interpreted as edge attributes. Optional argument \code{vertices} allows for
 #' including vertex attributes.  The first column is assumed to vertex id, the
 #' same that is used in the edge list. The remaining colums are interpreted as
@@ -27,7 +28,7 @@
 #' attributes
 #' @param \dots other arguments from/to other methods
 #' @return Object of class "network".
-#' @seealso \code{\link[igraph]{graph.data.frame}}
+#' @seealso \code{\link[igraph]{graph_from_data_frame}}
 #' 
 #' \code{\link{asIgraph}} for conversion in the other direction.
 #'

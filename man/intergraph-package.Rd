@@ -64,7 +64,7 @@ if( require(network) & require(igraph) )
 
   # check if they are the same
   # (dropping some attributes)
-  all.equal( get.edgelist(exIgraph),
+  all.equal( igraph::as_edgelist(exIgraph),
             structure(as.matrix(gg, "edgelist"), n=NULL, vnames=NULL))
   netcompare(exIgraph, gg)
 }

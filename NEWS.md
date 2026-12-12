@@ -1,3 +1,11 @@
+# intergraph 2.0-5
+
+## Internals
+
+- Replace **igraph** functions that are removed in **igraph** 3.0.0 (#41).
+
+
+
 # intergraph 2.0-4
 
 ## Internals

@@ -70,7 +70,7 @@ if(require(igraph, quietly=TRUE))
 # The data was generated with the following code
 if(FALSE) {
 # directed igraph
-g <- igraph::graph( c(2,1, 3,1, 4,1, 5,1, # star
+g <- igraph::make_graph( c(2,1, 3,1, 4,1, 5,1, # star
 	 6,7, 8,9, # two dyads
 	 10,11, 11,12, 12,13, 13,14, 14,12), # stem-leaf
 	 n=14, directed=TRUE)
@@ -87,7 +87,7 @@ rm(vl, l, m, el)
 exIgraph <- g
 
 # undirected igraph
-exIgraph2 <- igraph::as.undirected(exIgraph)
+exIgraph2 <- igraph::as_undirected(exIgraph)
 exIgraph2 <- igraph::set_edge_attr(exIgraph2, "label", 
 	value=igraph::edge_attr(exIgraph, "label"))
 
