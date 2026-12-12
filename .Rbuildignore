@@ -6,3 +6,4 @@
 ^\.github$
 ^revdep$
 ^codecov\.yml$
+^\.claude$
