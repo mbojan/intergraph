@@ -8,6 +8,7 @@
 ## Internals
 
 - Replace **igraph** functions that are removed in **igraph** 3.0.0 (#41).
+- Updated the test-coverage GitHub Action to the current **r-lib/actions** template (`actions/upload-artifact` v3 is deprecated).
 
 
 
