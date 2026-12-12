@@ -3,6 +3,7 @@
 ## User-visible changes
 
 - Converting graphs with no vertices now gives graphs with no vertices instead of 2 (#31).
+- Converting objects with list-valued vertex or edge attributes now gives an informative error instead of failing obscurely or silently corrupting the attributes (#5).
 
 ## Internals
 

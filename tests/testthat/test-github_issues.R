@@ -20,6 +20,64 @@ test_that("NAs are preserved in vertex attributes", {
 
 
 
+# GitHub issue 5 ----------------------------------------------------------
+
+test_that("list-valued igraph vertex attributes give an error (#5)", {
+  g <- igraph::make_graph(~ A --+ B:C)
+  igraph::V(g)$x <- list(1:2, 3:4, letters[1:5])
+  expect_error(asDF(g), "list-valued vertex attributes are not supported: x")
+  expect_error(asNetwork(g), "list-valued vertex")
+} )
+
+test_that("list-valued igraph edge attributes give an error (#5)", {
+  g <- igraph::make_graph(~ A --+ B:C)
+  igraph::E(g)$w <- list(1:2, letters[1:4])
+  expect_error(asNetwork(g), "list-valued edge attributes are not supported: w")
+  # Even length-1 elements were silently turned into NULLs before
+  igraph::E(g)$w <- list(1, 2)
+  expect_error(asNetwork(g), "list-valued edge")
+} )
+
+test_that("list-valued network vertex attributes give an error (#5)", {
+  net <- network::network.initialize(3)
+  network::add.edges(net, 1:2, 2:3)
+  network::set.vertex.attribute(net, "x", list(1:2, 3:4, letters[1:5]))
+  expect_error(asDF(net), "list-valued vertex attributes are not supported: x")
+  expect_error(asIgraph(net), "list-valued vertex")
+} )
+
+test_that("list-valued network edge attributes give an error (#5)", {
+  net <- network::network.initialize(3)
+  network::add.edges(net, 1:2, 2:3)
+  network::set.edge.attribute(net, "w", list(1:2, letters[1:4]))
+  expect_error(
+    asIgraph(net),
+    "list-valued edge attributes are not supported: w"
+  )
+} )
+
+test_that("list-valued graph attributes still convert (#5)", {
+  g <- igraph::make_ring(3)
+  g <- igraph::set_graph_attr(g, "meta", list(a = 1, b = "x"))
+  net <- asNetwork(g)
+  expect_identical(
+    network::get.network.attribute(net, "meta"),
+    list(a = 1, b = "x")
+  )
+} )
+
+test_that("deleted edges are not mistaken for list attributes (#5)", {
+  net <- network::network.initialize(3)
+  network::add.edges(net, c(1, 2, 3), c(2, 3, 1))
+  network::set.edge.attribute(net, "w", c(1, 2, 3))
+  network::delete.edges(net, 2)
+  g <- asIgraph(net)
+  expect_equal(igraph::ecount(g), 2)
+  expect_equal(igraph::edge_attr(g, "w"), c(1, 3))
+} )
+
+
+
 # GitHub issue 31 ---------------------------------------------------------
 
 test_that("asDF() gives no vertices for graphs of order 0 (#31)", {

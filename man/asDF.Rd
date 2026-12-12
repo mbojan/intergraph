@@ -45,6 +45,10 @@ The vertex data frame is constructed with a vertex id as a sequence of
 integer numbers. Details are method-specific, see below.  Vertex attributes
 are extracted with \code{\link{dumpAttr}} and added to this data frame.
 
+List-valued vertex or edge attributes (e.g. a vertex attribute holding a
+vector of a different length for each vertex) are not supported and raise
+an error. List-valued network (graph-level) attributes are fine.
+
 Method-specific notes:
 
 For objects of class "network". Objects of this class store the vertex ids

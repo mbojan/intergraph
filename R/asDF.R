@@ -16,6 +16,10 @@
 #' integer numbers. Details are method-specific, see below.  Vertex attributes
 #' are extracted with \code{\link{dumpAttr}} and added to this data frame.
 #'
+#' List-valued vertex or edge attributes (e.g. a vertex attribute holding a
+#' vector of a different length for each vertex) are not supported and raise
+#' an error. List-valued network (graph-level) attributes are fine.
+#'
 #' Method-specific notes:
 #' 
 #' @param object R object representing a network, see below for available
@@ -60,6 +64,7 @@ asDF.network <- function(object, ...)
         stringsAsFactors=FALSE)
 	# add edge attributes, if any
     eattr <- dumpAttr(object, "edge")
+    .check_attr_values(eattr, nrow(dfedge), "edge")
     if( length(eattr) > 0 )
         dfedge <- cbind(dfedge, as.data.frame(eattr, stringsAsFactors=FALSE))
     # make vertex data frame
@@ -68,6 +73,7 @@ asDF.network <- function(object, ...)
     )
     # add vertex attributes if any
     vattr <- dumpAttr(object, "vertex")
+    .check_attr_values(vattr, nrow(dfvertex), "vertex")
     if( length(vattr) > 0 )
         dfvertex <- cbind( dfvertex, as.data.frame(vattr, stringsAsFactors=FALSE))
     list(edges=dfedge, vertexes=dfvertex)
@@ -93,17 +99,42 @@ asDF.network <- function(object, ...)
 asDF.igraph <- function(object, ...)
 {
     # get edgelist
-    dfedge <- as.data.frame(igraph::as_edgelist(object, names=FALSE), 
+    dfedge <- as.data.frame(igraph::as_edgelist(object, names=FALSE),
         stringsAsFactors=FALSE)
 	# add edge attributes, if any
     eattr <- dumpAttr(object, "edge")
+    .check_attr_values(eattr, nrow(dfedge), "edge")
     if( length(eattr) > 0 )
         dfedge <- cbind(dfedge, as.data.frame(eattr, stringsAsFactors=FALSE))
     # make vertex data frame
     dfvertex <- data.frame(intergraph_id = seq_len(igraph::vcount(object)))
     # add vertex attributes, if any
     vattr <- dumpAttr(object, "vertex")
+    .check_attr_values(vattr, nrow(dfvertex), "vertex")
     if( length(vattr) > 0 )
         dfvertex <- cbind( dfvertex, as.data.frame(vattr, stringsAsFactors=FALSE))
     list(edges=dfedge, vertexes=dfvertex)
+}
+
+
+
+
+# Stop on list-valued vertex or edge attributes. They cannot become data frame
+# columns: igraph returns them as lists, and network unlists them into a vector
+# of the wrong length. Without this check they either fail with an obscure
+# error or are silently recycled into corrupted attributes (#5).
+.check_attr_values <- function(attrs, n, type) {
+  bad <- vapply(
+    attrs,
+    function(a) is.list(a) || length(a) != n,
+    logical(1)
+  )
+  if (any(bad)) {
+    stop(
+      "list-valued ", type, " attributes are not supported: ",
+      paste(names(attrs)[bad], collapse = ", "),
+      call. = FALSE
+    )
+  }
+  return(invisible(attrs))
 }
