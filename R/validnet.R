@@ -24,9 +24,6 @@ validateEL <- function(x)
 validateVDB <- function(x)
 {
   stopifnot(inherits(x, "data.frame"))
-  # empty data frame
-  if(nrow(x) == 0)
-    stop("vertex data frame has no rows")
   # duplicated vertex ids
   dups <- duplicated(x[,1])
   if( any(dups) )

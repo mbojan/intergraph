@@ -25,9 +25,10 @@ test_that("Valid vertex DB passes validation", {
 } )
 
 
-test_that("Empty vertex DB throws error", {
-  df2 <- data.frame(id=numeric(0), x=character(0))
-  expect_error( validateVDB(df2) )
+# Graphs of order 0 are valid (#31)
+test_that("Empty vertex DB passes validation", {
+  df2 <- data.frame(id = numeric(0), x = character(0))
+  expect_equal(df2, validateVDB(df2))
 } )
 
 test_that("Vertex DB with duplicated ids throws error", {

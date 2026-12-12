@@ -1,5 +1,9 @@
 # intergraph 2.0-5
 
+## User-visible changes
+
+- Converting graphs with no vertices now gives graphs with no vertices instead of 2 (#31).
+
 ## Internals
 
 - Replace **igraph** functions that are removed in **igraph** 3.0.0 (#41).
